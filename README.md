@@ -20,10 +20,10 @@ A SOCKS5 to HTTP proxy bridge written in Go. This proxy accepts SOCKS5 connectio
 
 The proxy is configured using environment variables:
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `PORT` | Port for the SOCKS5 server to listen on | `1080` |
-| `HTTP_PROXY_URL` | Upstream HTTP proxy URL (supports auth: `http://user:pass@host:port`) | `http://proxy2.hamkor.local:8085` |
+| Variable | Description | Default | Required |
+|----------|-------------|---------|----------|
+| `PORT` | Port for the SOCKS5 server to listen on | `1080` | No |
+| `HTTP_PROXY_URL` | Upstream HTTP proxy URL (supports auth: `http://user:pass@host:port`) | None | **Yes** |
 
 
 ## Installation
@@ -43,10 +43,10 @@ go build -o s5h-proxy proxy.go
 ### Basic Usage
 
 ```bash
-./s5h-proxy
+HTTP_PROXY_URL=http://proxy.example.com:8080 ./s5h-proxy
 ```
 
-This starts the proxy with default settings (listening on port 1080, using the default upstream proxy).
+This starts the proxy with default port (1080) and the specified upstream proxy.
 
 ### Custom Configuration
 
